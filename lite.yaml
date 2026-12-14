@@ -1,0 +1,23 @@
+# 3x-ui · Mihomo | 精简版 | 由面板注入节点，请勿在此填写订阅信息。
+proxy-groups:
+  - name: 自动优选
+    type: url-test
+    include-all-proxies: true
+    empty-fallback: REJECT
+    url: https://www.gstatic.com/generate_204
+    expected-status: '204'
+    interval: 60
+    timeout: 5000
+    max-failed-times: 2
+    tolerance: 0
+    lazy: false
+
+rules:
+  - DOMAIN-SUFFIX,local,DIRECT
+  - DOMAIN-SUFFIX,lan,DIRECT
+  - GEOSITE,private,DIRECT
+  - GEOIP,private,DIRECT,no-resolve
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT,no-resolve
+  - MATCH,自动优选

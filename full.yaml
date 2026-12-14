@@ -1,0 +1,210 @@
+# 3x-ui · Mihomo | 全功能版 | 由面板注入节点，请勿在此填写订阅信息。
+proxy-groups:
+  - name: 自动优选
+    type: url-test
+    include-all-proxies: true
+    empty-fallback: REJECT
+    url: https://www.gstatic.com/generate_204
+    expected-status: '204'
+    interval: 60
+    timeout: 5000
+    max-failed-times: 2
+    tolerance: 0
+    lazy: false
+
+  # 广告误拦时选择 PASS，交给后面的规则继续判断。
+  - name: 广告过滤
+    type: select
+    proxies: [REJECT, PASS]
+
+  # 默认使用自动优选，必要时可单独切换某一项。
+  - name: ChatGPT
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: Claude
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: Gemini
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: 其他 AI
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: GitHub
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: 开发工具
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: 学术资源
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: Telegram
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: Discord
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: WhatsApp
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: Instagram
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: Facebook
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: X 社交
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: Reddit
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: YouTube
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: TikTok
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: Netflix
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: Disney+
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: 其他影视
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: Twitch
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: Spotify
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: Steam
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: 其他游戏
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: PayPal
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: OneDrive
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: 微软服务
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: 苹果服务
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: 谷歌服务
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: 网络测速
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+  - name: 其余流量
+    type: select
+    proxies: [自动优选, DIRECT]
+    include-all-proxies: true
+
+rules:
+  - DOMAIN-SUFFIX,local,DIRECT
+  - DOMAIN-SUFFIX,lan,DIRECT
+  - GEOSITE,private,DIRECT
+  - GEOIP,private,DIRECT,no-resolve
+
+  - GEOSITE,category-ads-all,广告过滤
+
+  # 国内服务与下载镜像优先直连。
+  - GEOSITE,bilibili,DIRECT
+  - GEOSITE,steam@cn,DIRECT
+  - GEOSITE,microsoft@cn,DIRECT
+  - GEOSITE,apple-cn,DIRECT
+
+  # AI 与开发
+  - GEOSITE,openai,ChatGPT
+  - GEOSITE,anthropic,Claude
+  - GEOSITE,google-gemini,Gemini
+  - DOMAIN-SUFFIX,perplexity.ai,其他 AI
+  - DOMAIN-SUFFIX,poe.com,其他 AI
+  - DOMAIN-SUFFIX,grok.com,其他 AI
+  - DOMAIN-SUFFIX,x.ai,其他 AI
+  - DOMAIN-SUFFIX,cursor.com,其他 AI
+  - DOMAIN-SUFFIX,cursor.sh,其他 AI
+  - DOMAIN-SUFFIX,huggingface.co,其他 AI
+  - GEOSITE,category-ai-!cn,其他 AI
+  - GEOSITE,github,GitHub
+  - GEOSITE,gitlab,开发工具
+  - GEOSITE,docker,开发工具
+  - GEOSITE,category-scholar-!cn,学术资源
+
+  # 通讯与社交
+  - GEOSITE,telegram,Telegram
+  - GEOSITE,discord,Discord
+  - GEOSITE,whatsapp,WhatsApp
+  - GEOSITE,instagram,Instagram
+  - GEOSITE,facebook,Facebook
+  - GEOSITE,twitter,X 社交
+  - GEOSITE,reddit,Reddit
+
+  # 视频与音乐
+  - GEOSITE,youtube,YouTube
+  - GEOSITE,tiktok,TikTok
+  - GEOSITE,netflix,Netflix
+  - GEOSITE,disney,Disney+
+  - GEOSITE,hbo,其他影视
+  - GEOSITE,primevideo,其他影视
+  - GEOSITE,twitch,Twitch
+  - GEOSITE,spotify,Spotify
+
+  # 游戏与平台
+  - GEOSITE,steam,Steam
+  - GEOSITE,epicgames,其他游戏
+  - GEOSITE,xbox,其他游戏
+  - GEOSITE,playstation,其他游戏
+  - GEOSITE,nintendo,其他游戏
+  - GEOSITE,paypal,PayPal
+  - GEOSITE,onedrive,OneDrive
+  - GEOSITE,microsoft,微软服务
+  - GEOSITE,apple,苹果服务
+  - GEOSITE,google,谷歌服务
+  - GEOSITE,speedtest,网络测速
+
+  # 只匹配已有的 IP，不为了判断地区额外解析海外域名。
+  - GEOIP,telegram,Telegram,no-resolve
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT,no-resolve
+  - MATCH,其余流量
