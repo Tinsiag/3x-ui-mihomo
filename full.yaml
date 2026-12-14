@@ -145,13 +145,17 @@ rules:
   - GEOSITE,private,DIRECT
   - GEOIP,private,DIRECT,no-resolve
 
-  - GEOSITE,category-ads-all,广告过滤
-
-  # 国内服务与下载镜像优先直连。
+  # 中国大陆优先直连。未命中域名规则时允许解析目标 IP。
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - GEOSITE,cn,DIRECT
+  - GEOSITE,geolocation-cn,DIRECT
   - GEOSITE,bilibili,DIRECT
   - GEOSITE,steam@cn,DIRECT
   - GEOSITE,microsoft@cn,DIRECT
   - GEOSITE,apple-cn,DIRECT
+  - GEOIP,CN,DIRECT
+
+  - GEOSITE,category-ads-all,广告过滤
 
   # AI 与开发
   - GEOSITE,openai,ChatGPT
@@ -202,9 +206,5 @@ rules:
   - GEOSITE,google,谷歌服务
   - GEOSITE,speedtest,网络测速
 
-  # 只匹配已有的 IP，不为了判断地区额外解析海外域名。
   - GEOIP,telegram,Telegram,no-resolve
-  - DOMAIN-SUFFIX,cn,DIRECT
-  - GEOSITE,cn,DIRECT
-  - GEOIP,CN,DIRECT,no-resolve
   - MATCH,其余流量

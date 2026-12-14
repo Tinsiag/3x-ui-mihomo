@@ -4,8 +4,8 @@
 
 | 版本 | 复制链接地址填入 3x-ui | 默认行为 |
 | --- | --- | --- |
-| 精简版 | [lite.yaml](https://raw.githubusercontent.com/Tinsiag/3x-ui-mihomo/main/lite.yaml) | 仅一个自动测速组。局域网、国内域名和已知国内 IP 直连，其他流量自动优选。 |
-| 全功能版 | [full.yaml](https://raw.githubusercontent.com/Tinsiag/3x-ui-mihomo/main/full.yaml) | 共用一个测速组，按应用分流，支持指定协议、直连和广告过滤。 |
+| 精简版 | [lite.yaml](https://raw.githubusercontent.com/Tinsiag/3x-ui-mihomo/main/lite.yaml) | 仅一个自动测速组。局域网、中国大陆域名和大陆 IP 优先直连，其他流量自动优选。 |
+| 全功能版 | [full.yaml](https://raw.githubusercontent.com/Tinsiag/3x-ui-mihomo/main/full.yaml) | 中国大陆优先直连，其余流量共用一个测速组，按应用分流，支持指定协议、直连和广告过滤。 |
 
 ## 接入 3x-ui
 
@@ -13,6 +13,16 @@
 2. 在 3x-ui 的订阅设置中启用 Clash / Mihomo 和全局路由规则，选择远程 URL，填入上表中的**一个**链接并保存。无需开启远程 DNS 覆盖。全局设置可能影响其他订阅用户，切换前请保留原配置。
 3. 在 Mihomo 客户端中更新原来的面板订阅，选择**规则模式**。上表链接只包含路由，节点由面板提供。旧版 Clash 兼容订阅可能忽略自定义规则。
 4. 展开「自动优选」，检查三个协议是否齐全，手动触发一次测速。保留自动状态。若客户端记住旧选择，请把应用组切回「自动优选」，并取消测速组内的手动固定。
+
+## 中国大陆优先直连
+
+两版都先检查局域网、`.cn` 后缀以及 MetaCubeX 的 `cn` 和 `geolocation-cn` 域名库。命中后直接连接，即使该域名同时属于某个应用组或广告分类。全功能版还保留哔哩哔哩及 Steam、微软、苹果的国内服务直连规则。
+
+对剩余请求，`GEOIP,CN,DIRECT` 允许 Mihomo 解析域名并检查实际目标 IP。命中大陆 IP 的请求直接连接，包括使用大陆 CDN 的海外域名。全功能版随后才检查广告过滤和应用分组，国内广告也会直连。
+
+这项检查可能增加首次连接的 DNS 查询，未收录的海外域名也可能交给客户端配置的 DNS 解析。实际分流取决于解析结果和地理数据库，请保持数据更新。香港、澳门、台湾的 IP 不额外加入直连范围。
+
+更新订阅后，在客户端的「连接」中打开新请求，检查百度、淘宝等网站的策略是否为 `DIRECT`。若仍显示旧策略，请先检查规则模式、订阅缓存及本地覆写。
 
 ## 自动切换如何工作
 
@@ -35,6 +45,6 @@
 | 游戏与平台 | Steam、其他游戏、PayPal、OneDrive、微软、苹果、谷歌、网络测速 |
 | 其他 | 广告过滤、其余流量 |
 
-广告过滤默认选 `REJECT`，遇到误拦时改为 `PASS` 即可继续匹配后续规则。哔哩哔哩及已识别的 Steam、微软、苹果国内服务优先直连。其他应用组默认选「自动优选」，手动指定节点后该组将固定使用所选节点。
+广告过滤默认选 `REJECT`，遇到误拦时改为 `PASS` 即可继续匹配后续规则。应用组默认选「自动优选」，手动指定节点后该组将固定使用所选节点。
 
 [3x-ui 订阅说明](https://github.com/MHSanaei/3x-ui/blob/main/docs/content/docs/en/config/subscription.mdx) · [Mihomo 自动测速](https://wiki.metacubex.one/config/proxy-groups/url-test/) · [MetaCubeX 地理数据](https://github.com/MetaCubeX/meta-rules-dat)

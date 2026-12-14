@@ -17,7 +17,11 @@ rules:
   - DOMAIN-SUFFIX,lan,DIRECT
   - GEOSITE,private,DIRECT
   - GEOIP,private,DIRECT,no-resolve
+
+  # 中国大陆优先直连。未命中域名规则时允许解析目标 IP。
   - DOMAIN-SUFFIX,cn,DIRECT
   - GEOSITE,cn,DIRECT
-  - GEOIP,CN,DIRECT,no-resolve
+  - GEOSITE,geolocation-cn,DIRECT
+  - GEOIP,CN,DIRECT
+
   - MATCH,自动优选
